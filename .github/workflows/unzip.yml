@@ -1,0 +1,34 @@
+name: Expand AccessiFix package
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand zip to repository root
+        run: |
+          if [ ! -f accessifix-repo.zip ]; then echo "zip already expanded"; exit 0; fi
+          mkdir -p /tmp/unzip
+          unzip -o accessifix-repo.zip -d /tmp/unzip
+          src=/tmp/unzip
+          count=$(find /tmp/unzip -mindepth 1 -maxdepth 1 | wc -l)
+          first=$(find /tmp/unzip -mindepth 1 -maxdepth 1 | head -n 1)
+          if [ "$count" -eq 1 ] && [ -d "$first" ] && [ ! -f /tmp/unzip/index.html ]; then src="$first"; fi
+          echo "Source: $src"
+          find "$src" -type f | sort
+          cp -a "$src"/. .
+          rm -f accessifix-repo.zip
+          rm -f .github/workflows/unzip.yml
+          ls -la
+          ls -la .well-known || true
+          test -f .nojekyll && echo "nojekyll present"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add AccessiFix site contents"
+          git push
