@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "accessifix",
+        "accessifix_coordinator"
+      ],
+      "front_man": "accessifix_coordinator",
+      "network": "accessifix",
+      "url": "accessifix"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

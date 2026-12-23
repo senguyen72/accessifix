@@ -1,0 +1,29 @@
+/* Assistant section (option A adapter). Runtime slots are filled by
+   runtime/ once it is copied in; until then the status line explains
+   that the manual loop above still works. */
+:root {
+  --ns-primary: #0b6e4f;
+  --ns-accent: #0b6e4f;
+}
+.assistant {
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+.assistant-note { font-size: .9em; opacity: .85; max-width: 70ch; }
+.assistant-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.assistant-review { max-width: min(32rem, 92vw); border-radius: .75rem; }
+.assistant-review dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .25rem 1rem;
+}
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; }
+.assistant-review button { margin: .75rem .5rem 0 0; }
+.assistant-decline { opacity: .85; }

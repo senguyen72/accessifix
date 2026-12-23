@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessiFix — closed-loop accessibility agent network</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <h1>AccessiFix</h1>
+  <p>An in-browser <strong>agent network</strong> that audits a web page for accessibility,
+     applies safe fixes, then <strong>verifies its own patch by re-auditing</strong> —
+     and honestly escalates what needs a human. The audit/patch engine runs
+     entirely in your browser and never uploads your HTML. The optional
+     agent chat below uses an LLM you connect with your own key; only issue
+     summaries are sent to your model router, and the manual loop works
+     with no key at all.</p>
+</header>
+
+<section aria-label="Agent network">
+  <h2>Agent network <span class="hint">(deterministic specialists in <code>app.js</code>; the chat assistant network is described in <code>agent-manifest.json</code>)</span></h2>
+  <div id="agents" class="agents"></div>
+  <ol id="log" class="log" aria-label="Agent messages"></ol>
+  <p class="hint">Each run highlights the agent messages step by step (the speaking agent's card lights up too).
+     If your system prefers reduced motion, the full log is shown statically instead.</p>
+</section>
+
+<main>
+  <section aria-label="Input">
+    <h2>1. Page HTML</h2>
+    <label for="input">Paste a page's HTML, or use the bundled broken bakery sample:</label>
+    <textarea id="input" rows="16" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="load-sample" type="button">Load broken sample</button>
+      <button id="run" type="button" class="primary">Run agent network</button>
+    </div>
+  </section>
+
+  <section aria-label="Results">
+    <h2>2. Audit → patch → verify</h2>
+    <div id="scores" class="scores"></div>
+    <div id="results"></div>
+    <div id="downloads" class="row" hidden>
+      <button id="dl-html" type="button">Download patched HTML</button>
+      <button id="dl-diff" type="button">Download diff (.patch)</button>
+      <button id="dl-report" type="button">Download JSON report</button>
+    </div>
+  </section>
+
+  <section aria-label="Patched output">
+    <h2>3. What changed, patched HTML &amp; live preview</h2>
+    <h3>Diff — every line PatchSmith changed</h3>
+    <div id="diff"></div>
+    <label for="patched">Patched HTML (review the wording PatchSmith drafted):</label>
+    <textarea id="patched" rows="12" readonly spellcheck="false"></textarea>
+    <iframe id="preview" title="Preview of patched page" sandbox=""></iframe>
+  </section>
+</main>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask AccessiFix</h2>
+  <p>Chat with the agent network: it can audit the editor HTML, preview
+     safe fixes, load the broken sample, and apply a previewed patch to
+     the editor only after you confirm.</p>
+  <p class="assistant-note">Your messages and issue summaries go to the LLM
+     provider you choose in the settings below, paid with your own key.
+     Anything that cannot be undone asks you first. Without a key, the
+     manual loop above still works in full.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this
+     message stays, the assistant could not load. You can still use the
+     manual loop above.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<footer>
+  <p>AccessiFix fixes only mechanical issues and marks any wording it drafts
+     (from filenames/placeholders) for human review. Link text, heading
+     structure, colour contrast and tabindex focus order are human decisions —
+     the agents flag them instead of inventing fixes.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

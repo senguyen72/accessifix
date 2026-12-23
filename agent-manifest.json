@@ -1,0 +1,80 @@
+{
+  "actions": {
+    "agentTools": [
+      "audit_current_page",
+      "preview_patch",
+      "apply_patch_to_editor",
+      "load_sample",
+      "get_report"
+    ],
+    "module": "./site-actions.js",
+    "version": 1,
+    "bridge": "./bridge/action-bridge.html"
+  },
+  "agent_mcp": {
+    "available": false,
+    "front_man": "accessifix_coordinator",
+    "network": "accessifix",
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "allowed_peers": [],
+  "brand": "AccessiFix Assistant",
+  "deployment": {
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "mode": "static",
+    "public_mcp_facade": false,
+    "self_contained_runtime": true
+  },
+  "linking": {
+    "exports": [
+      {
+        "aliases": [
+          "accessifix",
+          "accessifix_coordinator"
+        ],
+        "front_man": "accessifix_coordinator",
+        "network": "accessifix",
+        "url": "accessifix"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    },
+    "protocol": "nsdeploy-link/v1"
+  },
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "networks": [
+    {
+      "description": "Audit the page in the editor, preview safe accessibility fixes, and apply them only after you confirm.",
+      "front_man": "accessifix_coordinator",
+      "hocon": "./accessifix.network.json",
+      "name": "accessifix",
+      "sample_queries": [
+        "Audit the page in the editor and tell me its score.",
+        "Load the broken sample and show me what you would fix.",
+        "Preview the safe fixes, then apply them to the editor.",
+        "Can you guarantee this page is fully WCAG compliant?"
+      ],
+      "tags": [
+        "agentified-website",
+        "accessibility"
+      ]
+    }
+  ],
+  "peer_policy": {
+    "deny_origins": [],
+    "mode": "closed",
+    "note": "Local agents and page-local actions only. No partner sites are called."
+  },
+  "theme": {
+    "primary": "#0b6e4f"
+  }
+}
