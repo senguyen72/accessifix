@@ -9,7 +9,8 @@
   border: 1px solid var(--border);
   border-radius: .75rem;
   padding: 1rem;
-  margin-top: 1.5rem;
+  /* No margin-top: the section now sits inside <main>, whose grid gap
+     already separates it from the patched-output section above. */
 }
 .assistant-note { font-size: .9em; opacity: .85; max-width: 70ch; }
 .assistant-panels {

@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AccessiFix: an in-browser agent network that audits a page for accessibility, applies safe fixes, verifies its own patch by re-auditing, and escalates what needs a human.">
+<meta property="og:title" content="AccessiFix — closed-loop accessibility agent network">
+<meta property="og:description" content="Agents that fix what is safe, verify what they did, and escalate the rest. The manual audit, patch and verify loop runs in your browser with no key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://senguyen72.github.io/accessifix/">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b6e4f'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='36' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <title>AccessiFix — closed-loop accessibility agent network</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assistant.css">
@@ -20,6 +27,7 @@
      with no key at all.</p>
 </header>
 
+<main>
 <section aria-label="Agent network">
   <h2>Agent network <span class="hint">(deterministic specialists in <code>app.js</code>; the chat assistant network is described in <code>agent-manifest.json</code>)</span></h2>
   <div id="agents" class="agents"></div>
@@ -28,7 +36,6 @@
      If your system prefers reduced motion, the full log is shown statically instead.</p>
 </section>
 
-<main>
   <section aria-label="Input">
     <h2>1. Page HTML</h2>
     <label for="input">Paste a page's HTML, or use the bundled broken bakery sample:</label>
@@ -41,6 +48,7 @@
 
   <section aria-label="Results">
     <h2>2. Audit → patch → verify</h2>
+    <p id="run-status" class="visually-hidden" role="status"></p>
     <div id="scores" class="scores"></div>
     <div id="results"></div>
     <div id="downloads" class="row" hidden>
@@ -58,7 +66,6 @@
     <textarea id="patched" rows="12" readonly spellcheck="false"></textarea>
     <iframe id="preview" title="Preview of patched page" sandbox=""></iframe>
   </section>
-</main>
 
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask AccessiFix</h2>
@@ -81,6 +88,7 @@
     <div data-ns-slot="settings"></div>
   </div>
 </section>
+</main>
 
 <footer>
   <p>AccessiFix fixes only mechanical issues and marks any wording it drafts

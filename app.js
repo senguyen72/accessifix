@@ -965,18 +965,40 @@ if (typeof document !== 'undefined') {
     $('patched').value = last.patchedHtml;
     $('preview').srcdoc = last.patchedHtml;
     $('downloads').hidden = false;
+    /* Announce the outcome to screen readers: the scores/results above are
+       plain DOM updates, so without this live region a Run click gives a
+       screen-reader user no feedback at all. Summary only — announcing the
+       whole results block would be a wall of text. */
+    const status = $('run-status');
+    if (status) status.textContent =
+      `Audit complete. Score ${last.before.score} before patch, ` +
+      `${last.after.score} after patch (verified by re-audit). ` +
+      `${last.applied.length} safe fix(es) applied; ` +
+      `${last.after.issues.length} issue(s) still need a human.`;
   }
   function download(name, text, type) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type }));
-    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+    a.download = name;
+    /* The anchor must be in the document for the click to trigger a
+       download in every browser, and revoking the object URL in the same
+       tick can cancel the download before it starts — defer the revoke. */
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   if (typeof window !== 'undefined')
     window.AccessiFixUI = { run, getLast: () => last };
   document.addEventListener('DOMContentLoaded', () => {
     renderAgents(null);
     $('input').value = SAMPLE_HTML;
-    $('load-sample').addEventListener('click', () => { $('input').value = SAMPLE_HTML; });
+    $('load-sample').addEventListener('click', () => {
+      $('input').value = SAMPLE_HTML;
+      const status = $('run-status');
+      if (status) status.textContent =
+        'Broken bakery sample loaded in the editor. Press "Run agent network" to audit it.';
+    });
     $('run').addEventListener('click', run);
     $('dl-html').addEventListener('click', () => last && download('patched.html', last.patchedHtml, 'text/html'));
     $('dl-diff').addEventListener('click', () => last && download('accessifix.patch',
